@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18">
+  <meta name="referrer" content="no-referrer">
+  <title>委托工作台 · 司辰事务所</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/mumu.css">
+  <script src="./assets/stages.js" defer></script>
+  <script src="./assets/materials.js" defer></script>
+  <script src="./assets/material-picker.js" defer></script>
+  <script src="./assets/commission.js" defer></script>
+  <script src="./mumu-queue.js" defer></script>
+  <script src="./mumu-intake-ui.js" defer></script>
+  <script src="./mumu.js" defer></script>
+</head>
+<body>
+  <main class="shell mumu-console">
+    <header class="console-head">
+      <div><p class="overline"><span></span>司辰事务所</p><h1>委托工作台</h1>
+        <p class="muted">重返未来：1999 · 本机 MuMu · 北京时间</p></div>
+      <button id="new-local-order" class="button button-primary" type="button" hidden aria-controls="local-builder">新建委托</button>
+      <button id="return-overview" class="button button-outline" type="button" hidden>返回总览</button>
+    </header>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="receipt-panel" class="panel console-panel" aria-labelledby="state-title">
+      <div class="console-heading">
+        <div><h2 id="state-title" tabindex="-1">最近执行</h2><p id="message" role="status">正在连接执行器…</p></div>
+        <div class="console-controls"><button id="review-exploration" type="button" class="button button-primary" hidden disabled>核对当前探索结算与奖励</button><button id="resume-limbo" type="button" class="button button-primary" hidden disabled>从当前现场继续深眠</button><button id="copy-receipt" type="button" class="text-button" hidden>复制上次配置</button><button id="stop" type="button" class="button button-outline" hidden>停止执行</button></div>
+      </div>
+      <div id="live"></div>
+    </section>
+    <section id="schedules-panel" class="panel console-panel" aria-labelledby="schedules-title">
+      <div class="console-heading"><h2 id="schedules-title" tabindex="-1">每日计划</h2></div>
+      <div id="schedules"><p class="muted">正在读取本机计划…</p></div>
+    </section>
+    <div id="additional-tools" class="panel console-tools">
+    <details id="queue-panel" hidden>
+      <summary>账号一键执行 · 多账号委托</summary>
+      <p class="muted">按勾选顺序轮流执行。每个账号独立登录、执行日常并关闭 MuMu。</p>
+      <div id="queue-message" role="status" aria-live="polite"></div>
+      <fieldset id="queue-controls" class="queue-controls" disabled>
+        <legend class="queue-title">账号与顺序</legend>
+        <div id="queue-profiles"></div>
+        <button id="queue-add" type="button" class="text-button">＋ 新建账号档案</button>
+        <div id="queue-import-row" class="inline-fields" hidden>
+          <label>复用已保存的登录与任务<select id="queue-import-plan"></select></label>
+          <button id="queue-import" type="button" class="button button-outline">从每日计划建立档案</button>
+        </div>
+        <div class="queue-plan">
+          <label class="check-line"><input id="queue-daily" type="checkbox">每天自动执行此队列</label>
+          <label id="queue-time-row" hidden>北京时间<input id="queue-time" type="time" value="12:00"></label>
+        </div>
+        <p id="queue-plan-status" class="muted"></p>
+        <div class="console-controls">
+          <button id="queue-save" type="button" class="button button-outline">保存队列设置</button>
+          <button id="queue-now" type="button" class="button button-primary">立即执行所选账号</button>
+          <button id="queue-all" type="button" class="button button-outline">全部账号执行一次</button>
+        </div>
+      </fieldset>
+      <form id="queue-editor" class="queue-editor" method="post" autocomplete="off" hidden>
+        <h3 id="queue-editor-title" tabindex="-1">新建账号档案</h3>
+        <label>档案名称<input id="queue-name" maxlength="64" required placeholder="例如 一号日常"></label>
+        <label id="queue-replace-row" class="check-line" hidden><input id="queue-replace" type="checkbox">替换已保存的账号、密码和协议授权</label>
+        <div id="queue-login">
+          <div class="inline-fields">
+            <label>官服账号<input id="queue-account" maxlength="128" autocomplete="off" spellcheck="false"></label>
+            <label>官服密码<input id="queue-password" type="password" maxlength="256" autocomplete="off"></label>
+          </div>
+          <label class="check-line"><input id="queue-consent" type="checkbox">本账号的号主已同意官服登录三份协议，并授权自动勾选</label>
+          <p class="muted">登录资料由当前 Windows 用户加密保存。</p>
+        </div>
+        <label class="check-line"><input id="queue-story" type="checkbox">当期主线</label>
+        <p class="muted">日常刷取前推进故事、意外、艰难及本期探索，核对末关奖励。</p>
+        <div id="queue-materials" class="local-materials"></div>
+        <button id="queue-add-material" type="button" class="text-button">＋ 添加材料</button>
+        <div class="inline-fields">
+          <label>材料刷取上限<select id="queue-budget"><option value="all">刷完现有活性</option><option value="count">指定合计次数</option></select></label>
+          <label id="queue-count-row" hidden>材料合计次数<input id="queue-count" type="number" min="1" max="999" step="1" value="1"></label>
+        </div>
+        <label class="check-line"><input id="queue-silence" type="checkbox">追加无声综合征一局</label>
+        <label class="check-line"><input id="queue-limbo" type="checkbox">追加深眠域挑战</label>
+        <label id="queue-floor-row" hidden>手动接手<select id="queue-floor"></select></label>
+        <p class="muted">每种材料每轮刷一次，只用现有活性。日常检查免费意志解析、荒原产出、每日与每周活跃、人工梦游周奖、吼吼狂欢夜、点唱机和邮箱。挑战时使用二倍速。</p>
+        <div class="console-controls"><button id="queue-profile-save" class="button button-primary" type="submit">保存账号档案</button><button id="queue-cancel" class="text-button" type="button">取消编辑</button></div>
+      </form>
+      <div id="queue-results" aria-live="polite"></div>
+    </details>
+    <details id="intake-panel" hidden>
+      <summary id="intake-title">外来委托审批</summary>
+      <div class="console-controls"><a id="intake-public" class="button button-outline" hidden target="_blank" rel="noopener noreferrer">号主填单入口</a><button type="button" class="text-button" id="intake-public-copy" hidden>复制公开填单地址</button><button type="button" class="text-button" id="intake-refresh">检查同步</button></div>
+      <form id="intake-import" class="inline-fields" autocomplete="off">
+        <label>附属站委托单号<input id="intake-reference" placeholder="TZ-012345ABCDEF" required maxlength="32" spellcheck="false"></label>
+        <button id="intake-import-button" class="button button-outline" type="submit">按单号导入并预览</button>
+      </form>
+      <div id="intake-search-row" class="inline-fields" hidden>
+        <label>查找委托<input id="intake-search" type="search" placeholder="输入委托编号或备注"></label>
+        <label>筛选<select id="intake-filter"><option value="all">全部状态</option><option value="received">待审核</option><option value="approved">已批准</option></select></label>
+      </div>
+      <div id="intake-items"></div>
+      <button type="button" id="intake-more" class="text-button" hidden>显示更多委托</button>
+      <form id="intake-editor" class="queue-editor" method="post" autocomplete="off" hidden>
+        <h3 id="intake-editor-title" tabindex="-1">审核委托</h3>
+        <p id="intake-editor-alias" class="muted" hidden></p>
+        <p id="intake-editor-message" class="muted" aria-live="polite"></p>
+        <button type="button" id="intake-reload" class="text-button" hidden>重新载入此单</button>
+        <label>执行此单的游戏账号<select id="intake-review-profile" required></select></label>
+        <fieldset id="intake-login" hidden disabled>
+          <legend>在本机录入登录档案</legend>
+          <label>档案备注<input id="intake-account-label" maxlength="64" autocomplete="off"></label>
+          <div class="inline-fields">
+            <label>官服账号<input id="intake-account" maxlength="128" autocomplete="off" spellcheck="false"></label>
+            <label>官服密码<input id="intake-password" type="password" maxlength="256" autocomplete="off"></label>
+          </div>
+          <label class="check-line"><input id="intake-account-consent" type="checkbox">号主已同意官服登录协议，并授权自动勾选</label>
+          <p class="muted">账号和密码由当前 Windows 用户加密保存。保存后可核对服务期限，再批准委托。</p>
+          <button type="button" class="button button-outline" id="intake-save-account">保存并选用此账号</button>
+        </fieldset>
+        <label class="check-line"><input id="intake-story" type="checkbox">日常前推进当期主线（故事／探索）</label>
+        <div id="intake-materials" class="local-materials"></div>
+        <button id="intake-add-material" type="button" class="text-button">＋ 添加材料</button>
+        <div class="inline-fields"><label>材料刷取上限<select id="intake-budget"><option value="count">指定合计次数</option><option value="all">刷完现有活性</option></select></label><label id="intake-count-row">合计次数<input id="intake-count" type="number" min="1" max="999" step="1" required></label></div>
+        <label class="check-line"><input id="intake-limbo" type="checkbox">追加本期深眠域挑战</label>
+        <label id="intake-floor-row" hidden>手动接手范围<select id="intake-floor"></select></label>
+        <div class="inline-fields">
+          <label>服务时长<select id="intake-period"><option value="30d">30 天</option><option value="6m">6 个月</option><option value="custom">自定义天数</option><option value="keep" id="intake-keep">保留原有效期</option></select></label>
+          <label id="intake-days-row" hidden>服务天数<input id="intake-days" type="number" value="30" min="1" max="366" step="1" required></label>
+        </div>
+        <div class="console-controls"><button id="intake-approve" class="button button-primary" type="submit">批准委托</button><button id="intake-back" class="text-button" type="button">取消编辑</button></div>
+      </form>
+      <p id="intake-note" class="muted" role="status"></p>
+    </details>
+    <details id="startup-settings">
+      <summary>设备设置</summary>
+      <p id="startup-hint" class="muted" role="status">请启动本机执行器以管理设备连接。</p>
+      <button id="check" type="button" class="button button-outline" disabled>检查连接</button>
+      <div class="console-controls" id="startup-controls" hidden>
+        <button id="startup-toggle" type="button" class="button button-outline" disabled>Windows 登录自启</button>
+        <button id="launch-mumu" type="button" class="button button-outline" disabled>启动 MuMu</button>
+      </div>
+      <div id="emulator-wakeup-row" hidden>
+        <label class="startup-check"><input type="checkbox" id="emulator-wakeup">定时委托到点时，若 MuMu 已关闭则启动该实例</label>
+      </div>
+      <p class="muted">定时执行需要电脑保持唤醒、本机执行器在线。网页可以关闭。</p>
+      <p class="muted" id="startup-action-result" role="status"></p>
+    </details>
+    </div>
+    <section id="local-builder" class="panel console-panel" aria-labelledby="builder-title" hidden>
+      <div class="console-heading"><div><h2 id="builder-title" tabindex="-1">新建委托</h2>
+        <p class="muted" id="builder-hint">按顺序轮刷 1–3 种材料，每关一次。仅消耗现有活性。</p></div></div>
+      <form id="local-draft" autocomplete="off">
+        <label>委托内容<select id="local-mode"><option value="daily">日常清理</option><option value="lucidscape">本期醒梦域挑战与领奖</option><option value="exploration">当期活动探索</option><option value="chapterOne">常驻主线第一章</option><option value="limbo">深眠域挑战</option><option value="silence">无声综合征 · 一局演绎</option><option value="stage">单独刷关</option></select></label>
+        <div id="local-story-row"><label class="check-line"><input id="local-story" type="checkbox">当期主线</label>
+          <p class="muted">日常刷取前推进故事、意外、艰难及本期探索，核对末关奖励。</p></div>
+        <div id="local-material-section">
+          <div id="local-materials" class="local-materials"></div>
+          <button id="add-local-material" type="button" class="text-button">＋ 添加材料</button>
+        </div>
+        <div id="local-budget-row" class="inline-fields">
+          <label>刷取上限<select id="local-budget"><option value="all">刷完现有活性</option><option value="count">指定合计次数</option></select></label>
+          <label id="local-limit" hidden>材料合计次数<input id="local-count" type="number" min="1" max="999" step="1" value="1" disabled required></label>
+        </div>
+        <label id="local-extra-row" class="check-line"><input id="local-extra" type="checkbox">材料轮刷后追加关卡</label>
+        <div id="local-stage-fields" hidden>
+          <div class="inline-fields">
+            <label>关卡来源<select id="local-stage-kind"><option value="target">仓库材料与资源</option><option value="mainline">主线</option><option value="current">当期活动</option><option value="rerun">复刻活动</option></select></label>
+            <label><span id="local-stage-label">获取关卡</span><select id="local-stage-choice"></select></label>
+          </div>
+          <label>刷取次数<input id="local-stage-count" type="number" min="1" max="999" step="1" value="1" required disabled></label>
+          <p id="local-stage-hint" class="muted"></p>
+        </div>
+        <div id="local-frequency-row" class="inline-fields">
+          <label>执行频率<select id="local-frequency"><option value="once">立即执行一次</option><option value="daily">每日定时</option></select></label>
+          <label id="local-timing" hidden>每日执行时间 · 北京时间<input id="local-time" type="time" value="12:00" required disabled></label>
+        </div>
+        <label id="local-silence-row" class="check-line"><input id="local-silence" type="checkbox">追加无声综合征一局</label>
+        <label id="local-limbo-row" class="check-line"><input id="local-limbo" type="checkbox">追加深眠域挑战</label>
+        <label id="local-boundary" hidden>手动接手<select id="local-from" disabled></select></label>
+        <label id="local-retest-row" hidden>本次挑战<select id="local-retest" disabled></select></label>
+        <p id="local-limbo-hint" class="muted" aria-live="polite" hidden></p>
+        <label id="local-close-row" class="check-line"><input id="local-close" type="checkbox" disabled aria-describedby="local-close-hint">委托完成后关闭 MuMu</label>
+        <p id="local-close-hint" class="muted" role="status">正在检查本机执行器版本…</p>
+        <div class="console-controls"><button class="button button-primary" type="submit">预览委托</button></div>
+      </form>
+    </section>
+    <section id="incoming" class="panel console-panel" aria-labelledby="incoming-title" hidden>
+      <div class="console-heading"><h2 id="incoming-title" tabindex="-1">确认委托</h2><strong id="frequency"></strong></div>
+      <ol class="run-outline" id="order-details"></ol>
+      <p id="manual-start-hint" class="muted" hidden></p>
+      <form id="preset" autocomplete="off" method="post">
+        <div class="inline-fields">
+          <label id="login-options" hidden>官服登录方式<select id="login-method" disabled><option value="session">沿用 MuMu 当前会话</option><option id="stored-login" value="stored" hidden disabled>用本机已保存的账号登录</option><option value="password">输入账号密码登录</option><option id="saved-login" value="retain" hidden disabled>沿用此计划已保存的账号和授权</option></select></label>
+          <label id="login-source-row" hidden>自动登录账号<select id="login-source" disabled></select></label>
+        </div>
+        <div id="credentials" class="inline-fields" hidden>
+          <label>官服账号<input id="account" disabled autocomplete="off" spellcheck="false" maxlength="128"></label>
+          <label>密码<input id="password" disabled type="password" autocomplete="off" maxlength="256"></label>
+        </div>
+        <label id="sdk-agreement" class="check-line" hidden><input id="sdk-consent" type="checkbox" disabled>授权在官服登录界面勾选我已阅读并同意的三份协议</label>
+        <p id="sdk-unavailable" class="muted" hidden>协议授权选项在下次用独立启动器启动后可用。</p>
+        <p id="login-hint" class="muted"></p>
+        <p id="legacy-order-hint" role="status" hidden></p>
+        <p id="close-unavailable" role="status" hidden>当前执行器无法在委托完成后关闭 MuMu。请启动新版执行器后再提交。</p>
+        <label id="retest-confirm-row" class="check-line" hidden><input id="retest-confirm" type="checkbox">确认重新挑战预览中的星球，并允许在需要时重置该星球的进度</label>
+        <p id="retest-unavailable" role="status" hidden>请启动支持指定星球复测的新版执行器后再提交。</p>
+        <div class="console-controls"><button id="run" type="submit" class="button button-primary" disabled>确认委托</button><button id="edit-local-order" type="button" class="text-button" hidden>返回修改</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

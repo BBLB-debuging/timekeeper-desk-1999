@@ -1,0 +1,38 @@
+.portal-head {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+.portal-link, .portal-install {
+  font-size: 14px;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--line-bright);
+}
+.portal-link:hover, .portal-install:hover { color: var(--gold-light); }
+.hero .hero-actions { align-items: center; gap: 24px; }
+.portal-archive {
+  padding: 23px 0 32px;
+  font-size: 14px;
+}
+.portal-archive > summary {
+  width: fit-content;
+  color: var(--soft);
+  cursor: pointer;
+  font-weight: 600;
+}
+.portal-archive > p { margin: 12px 0; }
+.archive-record { border-top: 1px solid var(--line); padding: 14px 0; max-width: 52rem; }
+.archive-record > summary { cursor: pointer; color: var(--text); overflow-wrap: anywhere; }
+.archive-body { padding: 12px 0 0 18px; overflow-wrap: anywhere; }
+.archive-body ul { color: var(--soft); padding-left: 1.4em; margin: 10px 0; }
+.archive-body .text-button { margin-top: 10px; }
+.archive-note { white-space: pre-line; }
+@media (max-width: 650px) {
+  .portal-head { min-height: 62px; }
+  .portal-break { display: none; }
+  .hero-copy { max-width: 27rem; }
+}

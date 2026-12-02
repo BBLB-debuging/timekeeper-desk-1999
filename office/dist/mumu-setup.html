@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18">
+  <title>安装本机执行器 · 司辰事务所</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <main class="shell orders-view mumu-view mumu-setup">
+    <div class="section-heading">
+      <p class="overline"><span></span>司辰事务所</p>
+      <h1>安装本机执行器</h1>
+      <p>Windows · MuMu 12 · 国服官服</p>
+    </div>
+    <section class="panel order-detail">
+      <ol>
+        <li data-install-package>使用 GitHub 源码包时，先按仓库 README 准备本机识别模板，再打开 <code>office/dist/</code>。如果已从源码生成执行器安装包，也可解压安装包后继续。</li>
+        <li>首次连接时打开 MuMu 12，双击解压目录中的 <strong>start-timekeeper.cmd</strong>。启动器会查找本机组件并打开委托工作台。</li>
+        <li>若提示缺少组件，安装 <a href="https://nodejs.org/en/download">Node.js 20 或以上版本</a>，并解压 <a href="https://github.com/MAA1999/m9a-cli/releases/tag/v4.15.1">M9A v4.15.1 Windows CLI</a>。按提示选择 <code>node.exe</code>、含 <code>interface.json</code> 的 M9A 目录或 MuMu 的 <code>shell\adb.exe</code>。</li>
+      </ol>
+      <p class="muted">定时执行时需保持 Windows 已登录、电脑唤醒、执行器运行。关掉网页后，计划仍会按时触发。</p>
+      <details><summary>自动启动执行器和 MuMu</summary><p>在工作台的「设备设置」中可启用 Windows 登录自启，以及定时委托到点启动 MuMu。移动安装目录后，请在新位置重新设置自启。</p></details>
+      <details><summary>选择其他 MuMu 实例</summary><p>默认实例地址为 <code>127.0.0.1:16384</code>。如需另选实例，请先退出空闲的执行器，再在解压目录打开 PowerShell，替换示例中的端口并运行命令。</p>
+      <pre><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\mumu-autostart.ps1 -Mode Start -Interactive -Open -Address 127.0.0.1:16416</code></pre></details>
+      <div class="detail-actions"><a class="button button-primary" href="http://127.0.0.1:4799/">打开委托工作台</a></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "timekeeper-intake",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node scripts/build.mjs", "test": "node --test tests/intake.test.mjs"}
+}

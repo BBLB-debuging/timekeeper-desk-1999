@@ -1,0 +1,73 @@
+.mumu-console { max-width: 840px; padding-block: clamp(24px,5vw,54px) 64px; }
+.console-head, .console-heading, .plan-heading, .console-controls { display: flex; gap: 10px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.console-head { margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.console-head h1 { margin-block: 7px 3px; font-size: clamp(30px, 5vw, 42px); line-height: 1.25; }
+.console-head .muted { font-size: 13px; }
+.console-panel, .console-tools { margin-block: 14px; padding: clamp(17px, 3vw, 26px); }
+.console-panel h2 { font-size: 24px; }
+.console-panel .muted, #login-hint { font-size: 13px; }
+.console-heading { align-items: start; }
+.console-heading > strong, .plan-heading > span { color: var(--gold-light); font-size: 13px; }
+.eyeline { margin: 0; color: var(--gold); font-size: 12px; }
+.console-controls { justify-content: start; gap: 8px; }
+.console-heading > div:first-child { min-width: 0; }
+#receipt-panel { border-top: 2px solid var(--gold-line); }
+#receipt-panel #message { margin-top: 6px; color: var(--soft); overflow-wrap: anywhere; }
+.receipt-disclosure, .plan-details { margin-top: 12px; }
+.receipt-disclosure > summary, .plan-details > summary { color: var(--gold-light); padding-block: 4px; width: fit-content; }
+.receipt-disclosure[open] > summary { margin-bottom: 6px; }
+.plan-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; min-width: 0; }
+.plan-title span { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.plan-title .enabled { color: var(--gold-light); }
+.plan-title .paused { color: var(--muted); }
+.plan-details > p, .plan-details > details, .plan-details > .plan-tools { margin-top: 8px; }
+.console-tools { padding-block: 0; }
+.console-tools > details { padding-block: 0; }
+.console-tools > details > summary { padding-block: 14px; }
+.console-tools > details[open] { padding-bottom: 16px; }
+#queue-panel:not([hidden]) + #startup-settings { border-top: 1px solid var(--line); }
+#preset > .console-controls, #local-draft > .console-controls { margin-top: 20px; }
+.mumu-console summary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.local-materials { display: grid; gap: 10px; }
+.local-material-row { margin: 0; padding: 8px 14px 14px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; }
+.local-material-row legend { color: var(--gold-light); padding-inline: 6px; font-size: 13px; }
+.local-material-row .text-button { margin-top: 6px; }
+#local-boundary { max-width: 22em; }
+#local-draft > .check-line, #sdk-agreement { display: flex; align-items: center; gap: 8px; }
+#local-draft > .check-line input, #sdk-agreement input { width: 1.1rem; min-height: auto; height: 1.1rem; }
+.run-outline { margin-block: 16px; padding: 12px 0 12px 26px; border-block: 1px solid var(--line); }
+.run-outline li, .receipt-lines li { padding: 3px 0; }
+.run-outline li::marker { color: var(--gold); }
+.mumu-console form > *, .schedule-row > *, #live > * { margin-top: 10px; }
+.schedule-row, .schedule-empty { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 9px; }
+.plan-heading h3 { overflow-wrap: anywhere; }
+.plan-tools, .time-editor { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
+.time-editor input { max-width: 9em; }
+.plan-tools button, .time-editor button { min-height: 32px; }
+.receipt-lines { padding-left: 20px; color: var(--soft); margin-bottom: 4px; }
+.receipt-status { color: var(--gold-light); font-weight: 600; }
+.receipt-steps, .receipt-review { margin-top: 12px; }
+.receipt-review { border-left: 2px solid var(--gold-line); padding-left: 12px; }
+.receipt-review p { margin: 5px 0 0; }
+#state-title { scroll-margin-top: 24px; }
+.mumu-console details { font-size: 13px; color: var(--soft); }
+.mumu-console details summary { cursor: pointer; }
+#startup-settings > summary, #queue-panel > summary { font-size: 15px; font-weight: 600; color: var(--text); }
+#startup-settings p, #startup-settings .console-controls, #emulator-wakeup-row { margin-top: 14px; }
+#startup-settings .console-controls { justify-content: flex-start; }
+.startup-check { display: flex; align-items: center; gap: 8px; }
+.startup-check input { width: 1.1rem; height: 1.1rem; }
+#notice { margin-block: 12px; padding: 10px 14px; border-left: 3px solid var(--gold-line); background: var(--panel); }
+#queue-panel > p, #queue-message:not(:empty), .queue-controls, .queue-editor, #queue-results:not(:empty) { margin-top: 14px; }
+.queue-controls { border: 0; padding: 0; min-width: 0; }
+.queue-title { font-size: 16px; font-weight: 600; color: var(--text); padding: 0; }
+.queue-row, .queue-editor, #queue-results:not(:empty) { border-top: 1px solid var(--line); padding-top: 12px; }
+.queue-row { margin-block: 7px; }
+.queue-row strong { overflow-wrap: anywhere; color: var(--text); }
+.queue-row p { margin-block: 4px; }
+.queue-plan { display: flex; align-items: end; gap: 10px 18px; flex-wrap: wrap; margin-block: 12px; }
+#queue-plan-status, #queue-login .muted { margin-block: 8px; }
+.queue-result { margin-block: 10px; }
+#queue-editor .check-line input, .queue-controls .check-line input { height: 17px; min-height: 0; }
+#queue-message:not(:empty) { border-left: 2px solid var(--gold-line); padding-inline: 10px; }
+@media(max-width: 540px) { .mumu-console { padding-block: 24px; } .mumu-console .inline-fields { grid-template-columns: 1fr; } }

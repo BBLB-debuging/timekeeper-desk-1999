@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14211c">
+  <meta name="referrer" content="no-referrer">
+  <title>日常委托 · 司辰事务所</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/intake.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="inner"><span class="seal" aria-hidden="true">✦</span><strong>司辰事务所</strong><span class="division">号主委托</span></div></header>
+  <main>
+    <section class="cover"><div class="inner"><p>重返未来：1999 · 国服官服</p><h1>日常委托</h1></div></section>
+    <div class="inner sheet">
+      <p id="message" role="status" aria-live="polite">正在读取委托表单…</p>
+      <noscript>请启用 JavaScript 后重新打开页面。</noscript>
+      <button type="button" id="retry" hidden>重新载入</button>
+      <div id="receipt-reference" hidden>
+        <output id="reference-value" aria-label="委托单号"></output>
+        <button type="button" id="copy-reference">复制单号</button>
+      </div>
+      <button type="button" id="new-order" hidden>填写另一份委托</button>
+      <a id="public-entry" href="/" hidden>填写公开委托</a>
+      <form id="order" hidden>
+        <label class="check"><input type="checkbox" id="story-progress">日常前先推进当期主线（故事／探索）</label>
+        <h2>材料轮刷</h2>
+        <p class="hint">依次选择 1–3 种材料，每种每轮刷一次，只用账号现有活性。</p>
+        <div id="rows"></div>
+        <button type="button" id="add" class="text">＋ 添加材料</button>
+        <div class="fields">
+          <label>刷取上限<select id="budget"><option value="count">指定合计次数</option><option value="all">刷完现有活性</option></select></label>
+          <label id="count-field">材料合计次数<input id="count" type="number" min="1" max="999" step="1" value="1" required></label>
+        </div>
+        <div class="fixed">
+          <h2>日常项目</h2>
+          <p>核对意志解析 07 当日两次免费次数，收取荒原产出，领取每日、每周活跃及点唱机、专注嘉奖奖励，最后检查并领取邮箱附件。</p>
+          <label class="check"><input type="checkbox" id="limbo">追加本期深眠域挑战</label>
+          <label id="boundary" hidden>手动接手范围<select id="floor"></select></label>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <label class="check authorize"><input type="checkbox" id="consent" required>我授权司辰事务所接收并审核本次委托。</label>
+        <button class="primary" id="submit" type="submit">提交审核</button>
+        <p class="hint">公开委托提交后会生成单号。请把单号发给管理员，以便在本机核对账号并审批。</p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

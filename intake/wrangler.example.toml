@@ -1,0 +1,10 @@
+name = "timekeeper-intake"
+main = "dist/server/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "timekeeper-intake"
+# Fill in the database_id from your own D1 database in wrangler.toml.
+database_id = ""
+migrations_dir = "drizzle"
